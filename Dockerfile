@@ -28,6 +28,7 @@ RUN apk add --no-cache ca-certificates tzdata
 
 WORKDIR /app
 COPY --from=builder /app/checker .
+COPY sites.txt .
 
 # ── Runtime environment ────────────────────────────────────────
 # GOGC=400   → GC fires when heap doubles in size.
